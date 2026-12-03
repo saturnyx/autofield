@@ -20,9 +20,8 @@ Autofield can also be used by libraries to preview autonomous motions with physi
 
 - [x] Physics Collision — Collision detection and physical interactions between objects.
 - [x] Gamepad Control — Manual robot control using a connected gamepad.
-- [ ] Dynamic Fields — Dynamically configurable field environments.
+- [x] Dynamic Fields — Dynamically configurable field environments.
 - [ ] Drift Physics — Simulating momentum, wheel slippage, and drift during movement.
-- [ ] Roboscope Compatibility — Integration with the Roboscope simulation ecosystem.
 
 ## Building & Running
 
