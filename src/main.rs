@@ -1,14 +1,4 @@
-mod camera;
-mod field;
-mod physics;
-mod robot;
-mod tuning;
-
-use camera::PanCamera;
-use field::Field;
-use physics::Physics;
-use robot::Robot;
-use tuning::Tuning;
+use autofield::{Field, PanCamera, Physics, Robot, Tuning};
 use macroquad::prelude::*;
 
 const GRID_STEP: f32 = 100.0;
@@ -24,8 +14,8 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
-    let field = Field::from_str(include_str!("../assets/fields/test.json"))
-        .expect("assets/field.json is not valid");
+    let field = Field::from_str(autofield::SAMPLE_FIELD_JSON)
+        .expect("the bundled field layout is not valid");
     let mut cam = PanCamera::new();
     let mut physics = Physics::new();
     field.spawn_hard_colliders(&mut physics);

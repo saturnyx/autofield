@@ -1,5 +1,5 @@
 use macroquad::prelude::*;
-use macroquad::ui::{hash, root_ui, Skin};
+use macroquad::ui::{hash, root_ui, widgets::Window, Skin};
 
 const BASE_POS: Vec2 = vec2(16.0, 44.0);
 const PANEL_SIZE: Vec2 = vec2(420.0, 310.0);
@@ -90,7 +90,13 @@ impl Tuning {
         let pos = self.pos();
         let mut ui = root_ui();
         ui.push_skin(&skin);
-        ui.window(hash!(), pos, PANEL_SIZE, |ui| {
+        // Movable(false) matters: macroquad only re-applies the position
+        // argument of top-level *movable* windows on their first frame, so a
+        // movable window would ignore our dragged position afterwards.
+        Window::new(hash!(), pos, PANEL_SIZE)
+            .titlebar(false)
+            .movable(false)
+            .ui(&mut ui, |ui| {
             ui.label(None, "Tuning  (drag title, T to hide)");
             ui.label(None, &format!("Drive speed: {:.0}", self.drive_speed));
             ui.slider(hash!(), "", 0.0..6000.0, &mut self.drive_speed);
